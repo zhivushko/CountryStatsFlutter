@@ -18,13 +18,13 @@
 ## Скриншоты
 
 ### Загрузка
-![loading](images/loading.png)
+![Загрузка](images/loading.png)
 ### Список стран
-![loading](images/list.png)
+![Список стран](images/list.png)
 ### Детальный экран
-![loading](images/detail.png)
+![Детальный экран](images/detail.png)
 ### Ошибка загрузки
-![loading](images/error.png)
+![Ошибка загрузки](images/error.png)
 
 ## Архитектура
 
@@ -70,8 +70,4 @@
 3. Запустить приложение:
    ```bash
    flutter run
-   ```
-4. Проверить код анализатором:
-   ```bash
-   flutter analyze
    ```
