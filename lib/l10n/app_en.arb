@@ -64,5 +64,9 @@
   "@errorLoad": {
     "description": "Ошибка загрузки"
   },
-  "cachedDataNotice": "Showing saved data"
+  "cachedDataNotice": "Showing saved data",
+  "favorites": "Favorites",
+  "favoritesEmpty": "No favorites yet",
+  "addToFavorites": "Add to favorites",
+  "removeFromFavorites": "Remove from favorites"
 }

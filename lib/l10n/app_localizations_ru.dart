@@ -59,4 +59,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cachedDataNotice => 'Показаны сохранённые данные';
+
+  @override
+  String get favorites => 'Избранное';
+
+  @override
+  String get favoritesEmpty => 'В избранном пока пусто';
+
+  @override
+  String get addToFavorites => 'Добавить в избранное';
+
+  @override
+  String get removeFromFavorites => 'Убрать из избранного';
 }

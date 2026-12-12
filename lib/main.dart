@@ -6,9 +6,12 @@ import 'package:country_stats_flutter/feature/countrystats/data/api/world_bank_a
 import 'package:country_stats_flutter/feature/countrystats/data/data_sources/i_local_country_data_source.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/data_sources/local_country_data_source.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/data_sources/network_country_data_source.dart';
+import 'package:country_stats_flutter/feature/countrystats/data/favorites_repository.dart';
+import 'package:country_stats_flutter/feature/countrystats/domain/i_favorites_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/LocaleProvider.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/ThemeProvide.dart';
+import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/favorites_cubit.dart';
 import 'package:country_stats_flutter/common/theme/color_scheme.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/network_country_repository.dart';
 import 'package:country_stats_flutter/common/navigation/app_router.dart';
@@ -23,17 +26,20 @@ Future<void> main() async {
   final dataSource = NetworkCountryDataSource(api);
   final localDataSource = LocalCountryDataSource();
   final repository = NetworkCountryRepositoryImpl(dataSource, localDataSource);
+  final favoritesRepository = FavoritesRepository(localDataSource);
 
   runApp(
     MultiRepositoryProvider(
       providers: [
         RepositoryProvider<ILocalCountryDataSource>.value(value: localDataSource),
         RepositoryProvider<INetworkCountryRepository>.value(value: repository),
+        RepositoryProvider<IFavoritesRepository>.value(value: favoritesRepository),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => ThemeProvider(settingsStorage)),
           BlocProvider(create: (_) => LocaleProvider(settingsStorage)),
+          BlocProvider(create: (_) => FavoritesCubit(favoritesRepository)..load()),
         ],
         child: const MyApp(),
       ),

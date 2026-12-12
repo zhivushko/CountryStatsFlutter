@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/CountryListCubit.dart';
 import 'package:country_stats_flutter/feature/countrystats/domain/i_network_country_repository.dart';
-import 'package:country_stats_flutter/common/widgets/AppScaffold.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/model/list/CountryListState.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/widgets/CountryList.dart';
 import 'package:country_stats_flutter/l10n/app_localizations.dart';
@@ -88,10 +87,8 @@ class _CountryListViewState extends State<_CountryListView> {
       );
     }
 
-    return AppScaffold(
-      showBackButton: false,
-      body: Column(
-        children: [
+    return Column(
+      children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 8.0),
             child: TextField(
@@ -208,7 +205,6 @@ class _CountryListViewState extends State<_CountryListView> {
             ),
           ),
         ],
-      ),
     );
   }
 }

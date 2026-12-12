@@ -59,4 +59,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cachedDataNotice => 'Showing saved data';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get favoritesEmpty => 'No favorites yet';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from favorites';
 }

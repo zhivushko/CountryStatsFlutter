@@ -1,8 +1,8 @@
 import 'package:country_stats_flutter/feature/countrystats/domain/i_network_country_repository.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/CountryDetailCubit.dart';
+import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/favorites_cubit.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/model/detail/CountryDetailState.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/widgets/invalid_country_screen.dart';
-import 'package:country_stats_flutter/common/widgets/AppScaffold.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/widgets/CountryDetailed.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,32 +38,30 @@ class _CountryDetailView extends StatelessWidget {
     return switch (state) {
       CountryDetailLoading() => const Center(child: CircularProgressIndicator()),
       CountryDetailNotFound() => const NotFoundScreen(),
-      CountryDetailLoaded(:final country, :final neighbours) => AppScaffold(
-        showBackButton: true,
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: CountryDetailed(
-            country: country,
-            neighbours: neighbours,
-            onCountryClick: (newId) => context.push('/country/$newId'),
-          ),
+      CountryDetailLoaded(:final country, :final neighbours) => SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: CountryDetailed(
+          country: country,
+          neighbours: neighbours,
+          onCountryClick: (newId) => context.push('/country/$newId'),
+          isFavorite:
+              context.watch<FavoritesCubit>().state.isFavorite(country.id),
+          onToggleFavorite: () =>
+              context.read<FavoritesCubit>().toggleFavorite(country),
         ),
       ),
-      CountryDetailError() => AppScaffold(
-        showBackButton: true,
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.errorLoad),
-              const SizedBox(height: 16.0),
-              ElevatedButton(
-                onPressed: () =>
-                    context.read<CountryDetailCubit>().loadCountry(id),
-                child: Text(l10n.retry),
-              ),
-            ],
-          ),
+      CountryDetailError() => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.errorLoad),
+            const SizedBox(height: 16.0),
+            ElevatedButton(
+              onPressed: () =>
+                  context.read<CountryDetailCubit>().loadCountry(id),
+              child: Text(l10n.retry),
+            ),
+          ],
         ),
       ),
     };

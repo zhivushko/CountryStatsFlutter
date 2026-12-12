@@ -16,5 +16,9 @@
   "search": "Поиск",
   "errorLoad" : "Ошибка загрузки",
   "retry" :  "Обновить",
-  "cachedDataNotice": "Показаны сохранённые данные"
+  "cachedDataNotice": "Показаны сохранённые данные",
+  "favorites": "Избранное",
+  "favoritesEmpty": "В избранном пока пусто",
+  "addToFavorites": "Добавить в избранное",
+  "removeFromFavorites": "Убрать из избранного"
 }
