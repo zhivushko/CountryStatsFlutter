@@ -193,6 +193,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error Loading'**
   String get errorLoad;
+
+  /// No description provided for @cachedDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data'**
+  String get cachedDataNotice;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesEmpty;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFromFavorites;
+
+  /// No description provided for @selectCountryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a country from the list'**
+  String get selectCountryHint;
+
+  /// No description provided for @exportFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Export favorites'**
+  String get exportFavorites;
+
+  /// No description provided for @exportDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {fileName}'**
+  String exportDownloaded(String fileName);
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to: {path}'**
+  String exportSaved(String path);
+
+  /// No description provided for @exportUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Export is not supported on this platform'**
+  String get exportUnsupported;
+
+  /// No description provided for @exportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Export error: {message}'**
+  String exportError(String message);
 }
 
 class _AppLocalizationsDelegate

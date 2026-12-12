@@ -9,12 +9,16 @@ class CountryDetailed extends StatelessWidget {
   final Country country;
   final List<Country> neighbours;
   final void Function(String id) onCountryClick;
+  final bool isFavorite;
+  final VoidCallback onToggleFavorite;
 
   const CountryDetailed({
     super.key,
     required this.country,
     required this.neighbours,
     required this.onCountryClick,
+    required this.isFavorite,
+    required this.onToggleFavorite,
   });
 
   @override
@@ -24,9 +28,21 @@ class CountryDetailed extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          country.name,
-          style: Theme.of(context).textTheme.headlineSmall,
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                country.name,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+            ),
+            IconButton(
+              onPressed: onToggleFavorite,
+              icon: Icon(isFavorite ? Icons.star : Icons.star_border),
+              tooltip:
+                  isFavorite ? l10n.removeFromFavorites : l10n.addToFavorites,
+            ),
+          ],
         ),
         const SizedBox(height: 16.0),
 
@@ -34,11 +50,14 @@ class CountryDetailed extends StatelessWidget {
         const SizedBox(height: 16.0),
 
         if (country.urbTot != null && country.rurTot != null)
-          UrbGraphic(urbTot: country.urbTot!, rurTot: country.rurTot!,),
+          UrbGraphic(urbTot: country.urbTot!, rurTot: country.rurTot!),
 
         if (neighbours.isNotEmpty) ...[
           const SizedBox(height: 16.0),
-          Text('${l10n.countryNeighbours}:', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            '${l10n.countryNeighbours}:',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 16.0),
           CountryList(
             countries: neighbours,

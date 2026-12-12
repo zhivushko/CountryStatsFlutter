@@ -53,6 +53,42 @@ class NetworkCountryDataSource implements ICountryDataSource {
     }
   }
 
+  @override
+  Future<Map<String, num>> getIndicatorValues(
+    String indicatorCode, {
+    List<String>? countryCodes,
+    String? date,
+  }) async {
+    if (countryCodes != null && countryCodes.isEmpty) return const {};
+
+    try {
+      final values = <String, num>{};
+      final joinedCodes = countryCodes?.join(';');
+      var page = 1;
+      var pages = 1;
+
+      do {
+        final result = await _api.getIndicatorPage(
+          indicatorCode,
+          countryCodes: joinedCodes,
+          page: page,
+          date: date,
+        );
+        _collectValues(result.items, values);
+        pages = result.pages;
+        page++;
+      } while (page <= pages && page <= _maxPages);
+
+      return values;
+    } on DioException {
+      throw const NetworkLoadException();
+    } on CheckedFromJsonException {
+      throw const ServerLoadException();
+    } on FormatException {
+      throw const ServerLoadException();
+    }
+  }
+
 
   @override
   Future<CountryDto?> getCountry(String code) async {

@@ -1,9 +1,10 @@
+import 'package:country_stats_flutter/common/layout/adaptive_shell.dart';
+import 'package:country_stats_flutter/common/widgets/cached_data_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/CountryListCubit.dart';
 import 'package:country_stats_flutter/feature/countrystats/domain/i_network_country_repository.dart';
-import 'package:country_stats_flutter/common/widgets/AppScaffold.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/model/list/CountryListState.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/widgets/CountryList.dart';
 import 'package:country_stats_flutter/l10n/app_localizations.dart';
@@ -88,10 +89,8 @@ class _CountryListViewState extends State<_CountryListView> {
       );
     }
 
-    return AppScaffold(
-      showBackButton: false,
-      body: Column(
-        children: [
+    return Column(
+      children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 8.0),
             child: TextField(
@@ -108,6 +107,11 @@ class _CountryListViewState extends State<_CountryListView> {
               },
             ),
           ),
+
+          if (loaded?.isFromCache ?? false)
+            CachedDataBanner(
+              onRetry: () => context.read<CountryListCubit>().load(),
+            ),
 
           if (loaded?.gdpStatus == GdpStatus.loading)
             const LinearProgressIndicator(minHeight: 2.0)
@@ -144,7 +148,13 @@ class _CountryListViewState extends State<_CountryListView> {
                     ),
                     CountryListLoaded(:final items) => CountryList(
                       countries: items,
-                      onCountryClick: (id) => context.push('/country/$id'),
+                      onCountryClick: (id) {
+                        if (isWideLayout(context)) {
+                          context.go('/country/$id');
+                        } else {
+                          context.push('/country/$id');
+                        }
+                      },
                       isScrollable: true,
                       controller: _scrollController,
                     ),
@@ -195,7 +205,6 @@ class _CountryListViewState extends State<_CountryListView> {
             ),
           ),
         ],
-      ),
     );
   }
 }

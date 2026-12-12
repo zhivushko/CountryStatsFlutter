@@ -36,12 +36,16 @@ class WorldBankApi {
 
   Future<({List<IndicatorRowDto> items, int page, int pages})> getIndicatorPage(
     String indicatorCode, {
+    String? countryCodes,
     int page = 1,
     int perPage = indicatorPerPage,
     String? date,
   }) async {
+    final target = (countryCodes == null || countryCodes.isEmpty)
+        ? 'all'
+        : countryCodes;
     final response = await _dio.get(
-      '/country/all/indicator/$indicatorCode',
+      '/country/$target/indicator/$indicatorCode',
       queryParameters: {'page': page, 'per_page': perPage, 'date': ?date},
     );
 

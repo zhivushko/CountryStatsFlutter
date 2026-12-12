@@ -16,19 +16,20 @@ class CountryDetailCubit extends Cubit<CountryDetailState> {
 
     emit(const CountryDetailLoading());
     try {
-      final country = await repository.getCountry(id);
-      if (country == null) {
+      final result = await repository.getCountryDetails(id);
+      if (result == null) {
         if (isClosed) return;
         emit(const CountryDetailNotFound());
         return;
       }
 
-      final neighbours = await repository.getNeighbours(country);
+      final neighbours = await repository.getNeighbours(result.country);
       if (isClosed) return;
 
       emit(CountryDetailLoaded(
-        country: country,
+        country: result.country,
         neighbours: neighbours,
+        isFromCache: result.isFromCache,
       ));
     } on LoadException {
       if (isClosed) return;
