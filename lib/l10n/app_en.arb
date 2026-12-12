@@ -68,5 +68,6 @@
   "favorites": "Favorites",
   "favoritesEmpty": "No favorites yet",
   "addToFavorites": "Add to favorites",
-  "removeFromFavorites": "Remove from favorites"
+  "removeFromFavorites": "Remove from favorites",
+  "selectCountryHint": "Select a country from the list"
 }

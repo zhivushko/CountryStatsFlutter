@@ -1,8 +1,7 @@
-import 'package:country_stats_flutter/common/widgets/AppScaffold.dart';
+import 'package:country_stats_flutter/common/layout/adaptive_shell.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/screens/CountryDetailScreen.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/screens/CountryListScreen.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/view/screens/favorites_screen.dart';
-import 'package:country_stats_flutter/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,14 +11,9 @@ class AppRouter {
     routes: [
       ShellRoute(
         builder: (context, state, child) {
-          final location = state.uri.path;
-          final l10n = AppLocalizations.of(context)!;
-
-          return AppScaffold(
-            showBackButton: location != '/',
-            showFavoritesButton: location == '/',
-            title: location == '/favorites' ? l10n.favorites : null,
-            body: child,
+          return AdaptiveShell(
+            location: state.uri.path,
+            child: child,
           );
         },
         routes: [

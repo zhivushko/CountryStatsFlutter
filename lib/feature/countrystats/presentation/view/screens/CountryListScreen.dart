@@ -1,3 +1,4 @@
+import 'package:country_stats_flutter/common/layout/adaptive_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -154,7 +155,13 @@ class _CountryListViewState extends State<_CountryListView> {
                     ),
                     CountryListLoaded(:final items) => CountryList(
                       countries: items,
-                      onCountryClick: (id) => context.push('/country/$id'),
+                      onCountryClick: (id) {
+                        if (isWideLayout(context)) {
+                          context.go('/country/$id');
+                        } else {
+                          context.push('/country/$id');
+                        }
+                      },
                       isScrollable: true,
                       controller: _scrollController,
                     ),

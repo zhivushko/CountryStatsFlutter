@@ -20,5 +20,6 @@
   "favorites": "Избранное",
   "favoritesEmpty": "В избранном пока пусто",
   "addToFavorites": "Добавить в избранное",
-  "removeFromFavorites": "Убрать из избранного"
+  "removeFromFavorites": "Убрать из избранного",
+  "selectCountryHint": "Выберите страну из списка"
 }

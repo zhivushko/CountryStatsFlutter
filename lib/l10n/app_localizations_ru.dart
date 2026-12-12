@@ -71,4 +71,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get removeFromFavorites => 'Убрать из избранного';
+
+  @override
+  String get selectCountryHint => 'Выберите страну из списка';
 }
