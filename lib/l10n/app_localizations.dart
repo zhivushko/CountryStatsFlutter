@@ -193,6 +193,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error Loading'**
   String get errorLoad;
+
+  /// No description provided for @cachedDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing saved data'**
+  String get cachedDataNotice;
 }
 
 class _AppLocalizationsDelegate

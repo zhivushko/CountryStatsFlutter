@@ -109,6 +109,19 @@ class _CountryListViewState extends State<_CountryListView> {
             ),
           ),
 
+          if (loaded?.isFromCache ?? false)
+            MaterialBanner(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+              leading: const Icon(Icons.cloud_off),
+              content: Text(l10n.cachedDataNotice),
+              actions: [
+                TextButton(
+                  onPressed: () => context.read<CountryListCubit>().load(),
+                  child: Text(l10n.retry),
+                ),
+              ],
+            ),
+
           if (loaded?.gdpStatus == GdpStatus.loading)
             const LinearProgressIndicator(minHeight: 2.0)
           else

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:country_stats_flutter/common/network/dio_client.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/api/world_bank_api.dart';
+import 'package:country_stats_flutter/feature/countrystats/data/data_sources/i_local_country_data_source.dart';
+import 'package:country_stats_flutter/feature/countrystats/data/data_sources/local_country_data_source.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/data_sources/network_country_data_source.dart';
 import 'l10n/app_localizations.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/LocaleProvider.dart';
@@ -19,11 +21,13 @@ Future<void> main() async {
   final dio = createDio();
   final api = WorldBankApi(dio);
   final dataSource = NetworkCountryDataSource(api);
-  final repository = NetworkCountryRepositoryImpl(dataSource);
+  final localDataSource = LocalCountryDataSource();
+  final repository = NetworkCountryRepositoryImpl(dataSource, localDataSource);
 
   runApp(
     MultiRepositoryProvider(
       providers: [
+        RepositoryProvider<ILocalCountryDataSource>.value(value: localDataSource),
         RepositoryProvider<INetworkCountryRepository>.value(value: repository),
       ],
       child: MultiBlocProvider(

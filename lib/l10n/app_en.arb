@@ -63,5 +63,6 @@
   "errorLoad": "Error Loading",
   "@errorLoad": {
     "description": "Ошибка загрузки"
-  }
+  },
+  "cachedDataNotice": "Showing saved data"
 }

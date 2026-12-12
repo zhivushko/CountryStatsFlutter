@@ -56,4 +56,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errorLoad => 'Ошибка загрузки';
+
+  @override
+  String get cachedDataNotice => 'Показаны сохранённые данные';
 }

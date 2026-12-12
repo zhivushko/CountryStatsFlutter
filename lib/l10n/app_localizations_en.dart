@@ -56,4 +56,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorLoad => 'Error Loading';
+
+  @override
+  String get cachedDataNotice => 'Showing saved data';
 }

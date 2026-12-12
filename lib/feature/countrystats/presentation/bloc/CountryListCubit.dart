@@ -88,6 +88,7 @@ class CountryListCubit extends Cubit<CountryListState> {
           total: _total,
           hasMore: next.hasMore,
           gdpStatus: _gdpLoaded ? GdpStatus.loaded : current.gdpStatus,
+          isFromCache: next.isFromCache,
         ),
       );
     } on LoadException {
@@ -141,6 +142,7 @@ class CountryListCubit extends Cubit<CountryListState> {
           total: _total,
           hasMore: first.hasMore,
           gdpStatus: _gdpLoaded ? GdpStatus.loaded : GdpStatus.loading,
+          isFromCache: first.isFromCache,
         ),
       );
 
@@ -175,6 +177,7 @@ class CountryListCubit extends Cubit<CountryListState> {
           total: _total,
           hasMore: enriched.hasMore,
           gdpStatus: GdpStatus.loaded,
+          isFromCache: enriched.isFromCache,
         ),
       );
     } on LoadException {
