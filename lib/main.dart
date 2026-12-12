@@ -10,8 +10,12 @@ import 'package:country_stats_flutter/feature/countrystats/presentation/bloc/The
 import 'package:country_stats_flutter/common/theme/color_scheme.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/network_country_repository.dart';
 import 'package:country_stats_flutter/common/navigation/app_router.dart';
+import 'package:country_stats_flutter/common/settings/settings_storage.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settingsStorage = await SettingsStorage.create();
+
   final dio = createDio();
   final api = WorldBankApi(dio);
   final dataSource = NetworkCountryDataSource(api);
@@ -24,8 +28,8 @@ void main() {
       ],
       child: MultiBlocProvider(
         providers: [
-          BlocProvider(create: (_) => ThemeProvider()),
-          BlocProvider(create: (_) => LocaleProvider()),
+          BlocProvider(create: (_) => ThemeProvider(settingsStorage)),
+          BlocProvider(create: (_) => LocaleProvider(settingsStorage)),
         ],
         child: const MyApp(),
       ),

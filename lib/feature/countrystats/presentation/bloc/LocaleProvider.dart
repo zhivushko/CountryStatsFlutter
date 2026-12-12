@@ -1,14 +1,16 @@
+import 'package:country_stats_flutter/common/settings/settings_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LocaleProvider extends Cubit<Locale> {
-  LocaleProvider() : super(const Locale('en'));
+  final SettingsStorage _storage;
 
-  void toggleLocale() {
-    if (state.languageCode == 'en') {
-      emit(const Locale('ru'));
-    } else {
-      emit(const Locale('en'));
-    }
+  LocaleProvider(this._storage) : super(_storage.loadLocale());
+
+  Future<void> toggleLocale() async {
+    final next =
+        state.languageCode == 'en' ? const Locale('ru') : const Locale('en');
+    emit(next);
+    await _storage.saveLocale(next);
   }
 }
