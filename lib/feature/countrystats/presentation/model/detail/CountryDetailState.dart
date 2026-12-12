@@ -13,8 +13,13 @@ final class CountryDetailLoading extends CountryDetailState {
 final class CountryDetailLoaded extends CountryDetailState {
   final Country country;
   final List<Country> neighbours;
+  final bool isFromCache;
 
-  const CountryDetailLoaded({required this.country, required this.neighbours});
+  const CountryDetailLoaded({
+    required this.country,
+    required this.neighbours,
+    this.isFromCache = false,
+  });
 }
 
 

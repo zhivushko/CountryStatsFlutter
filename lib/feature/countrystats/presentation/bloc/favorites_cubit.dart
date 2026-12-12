@@ -1,3 +1,4 @@
+import 'package:country_stats_flutter/common/platform/export_result.dart';
 import 'package:country_stats_flutter/feature/countrystats/data/Country.dart';
 import 'package:country_stats_flutter/feature/countrystats/domain/i_favorites_repository.dart';
 import 'package:country_stats_flutter/feature/countrystats/presentation/model/favorites/favorites_state.dart';
@@ -20,4 +21,6 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     if (isClosed) return;
     emit(FavoritesState(items: updated, isLoading: false));
   }
+
+  Future<ExportResult> exportFavorites() => _repository.exportFavorites();
 }

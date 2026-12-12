@@ -1,4 +1,5 @@
 import 'package:country_stats_flutter/common/layout/adaptive_shell.dart';
+import 'package:country_stats_flutter/common/widgets/cached_data_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -108,16 +109,8 @@ class _CountryListViewState extends State<_CountryListView> {
           ),
 
           if (loaded?.isFromCache ?? false)
-            MaterialBanner(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-              leading: const Icon(Icons.cloud_off),
-              content: Text(l10n.cachedDataNotice),
-              actions: [
-                TextButton(
-                  onPressed: () => context.read<CountryListCubit>().load(),
-                  child: Text(l10n.retry),
-                ),
-              ],
+            CachedDataBanner(
+              onRetry: () => context.read<CountryListCubit>().load(),
             ),
 
           if (loaded?.gdpStatus == GdpStatus.loading)

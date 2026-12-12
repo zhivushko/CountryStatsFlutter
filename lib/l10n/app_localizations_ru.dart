@@ -74,4 +74,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get selectCountryHint => 'Выберите страну из списка';
+
+  @override
+  String get exportFavorites => 'Экспортировать избранное';
+
+  @override
+  String exportDownloaded(String fileName) {
+    return 'Файл $fileName скачан';
+  }
+
+  @override
+  String exportSaved(String path) {
+    return 'Сохранено: $path';
+  }
+
+  @override
+  String get exportUnsupported => 'Экспорт не поддерживается на этой платформе';
+
+  @override
+  String exportError(String message) {
+    return 'Ошибка экспорта: $message';
+  }
 }

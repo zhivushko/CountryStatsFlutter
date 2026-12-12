@@ -21,5 +21,10 @@
   "favoritesEmpty": "В избранном пока пусто",
   "addToFavorites": "Добавить в избранное",
   "removeFromFavorites": "Убрать из избранного",
-  "selectCountryHint": "Выберите страну из списка"
+  "selectCountryHint": "Выберите страну из списка",
+  "exportFavorites": "Экспортировать избранное",
+  "exportDownloaded": "Файл {fileName} скачан",
+  "exportSaved": "Сохранено: {path}",
+  "exportUnsupported": "Экспорт не поддерживается на этой платформе",
+  "exportError": "Ошибка экспорта: {message}"
 }

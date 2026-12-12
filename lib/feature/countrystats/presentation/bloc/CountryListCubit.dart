@@ -71,13 +71,17 @@ class CountryListCubit extends Cubit<CountryListState> {
       );
       if (_isStale(requestId)) return;
 
-      if (next.isGdpLoaded != _gdpLoaded) {
+      if (!next.isFromCache && next.isGdpLoaded != _gdpLoaded) {
         _loadingMore = false;
         return;
       }
 
       _page += 1;
-      _items = [..._items, ...next.items];
+      final existingIds = _items.map((e) => e.id.toUpperCase()).toSet();
+      final newItems = next.items
+          .where((e) => !existingIds.contains(e.id.toUpperCase()))
+          .toList(growable: false);
+      _items = [..._items, ...newItems];
       _total = next.total;
       _loadingMore = false;
 
@@ -87,7 +91,9 @@ class CountryListCubit extends Cubit<CountryListState> {
           items: _items,
           total: _total,
           hasMore: next.hasMore,
-          gdpStatus: _gdpLoaded ? GdpStatus.loaded : current.gdpStatus,
+          gdpStatus: (next.isFromCache || _gdpLoaded)
+              ? GdpStatus.loaded
+              : current.gdpStatus,
           isFromCache: next.isFromCache,
         ),
       );

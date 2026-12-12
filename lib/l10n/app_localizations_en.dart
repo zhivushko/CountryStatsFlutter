@@ -74,4 +74,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectCountryHint => 'Select a country from the list';
+
+  @override
+  String get exportFavorites => 'Export favorites';
+
+  @override
+  String exportDownloaded(String fileName) {
+    return 'Downloaded $fileName';
+  }
+
+  @override
+  String exportSaved(String path) {
+    return 'Saved to: $path';
+  }
+
+  @override
+  String get exportUnsupported => 'Export is not supported on this platform';
+
+  @override
+  String exportError(String message) {
+    return 'Export error: $message';
+  }
 }

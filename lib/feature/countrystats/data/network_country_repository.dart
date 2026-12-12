@@ -72,6 +72,14 @@ class NetworkCountryRepositoryImpl implements INetworkCountryRepository {
 
   @override
   Future<Country?> getCountry(String code) async {
+    final result = await getCountryDetails(code);
+    return result?.country;
+  }
+
+  @override
+  Future<({Country country, bool isFromCache})?> getCountryDetails(
+    String code,
+  ) async {
     final normalized = code.trim().toUpperCase();
     if (normalized.isEmpty) return null;
 
@@ -110,10 +118,12 @@ class NetworkCountryRepositoryImpl implements INetworkCountryRepository {
         rurTot: (results[4] as num?)?.toDouble(),
       );
       await _localDataSource.saveCachedCountry(country.toStoredDto());
-      return country;
+      return (country: country, isFromCache: false);
     } on NetworkLoadException {
       final cached = await _localDataSource.getCachedCountry(normalized);
-      if (cached != null) return cached.toModel();
+      if (cached != null) {
+        return (country: cached.toModel(), isFromCache: true);
+      }
       rethrow;
     }
   }

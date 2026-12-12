@@ -69,5 +69,31 @@
   "favoritesEmpty": "No favorites yet",
   "addToFavorites": "Add to favorites",
   "removeFromFavorites": "Remove from favorites",
-  "selectCountryHint": "Select a country from the list"
+  "selectCountryHint": "Select a country from the list",
+  "exportFavorites": "Export favorites",
+  "exportDownloaded": "Downloaded {fileName}",
+  "@exportDownloaded": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "Saved to: {path}",
+  "@exportSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportUnsupported": "Export is not supported on this platform",
+  "exportError": "Export error: {message}",
+  "@exportError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }
