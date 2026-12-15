@@ -1,8 +1,8 @@
-# Country Stats (Flutter) — ЛР3
+# Country Stats (Flutter) — ЛР6
 
 ## Тема
 
-Разработка кроссплатформенного приложения **Country Stats** на Flutter с использованием сети (`Dio`, `json_serializable`), `flutter_bloc` (`Cubit`), `go_router` и `flutter_localizations`.
+Разработка кроссплатформенного приложения **Country Stats** на Flutter с хранением настроек и кэша (`shared_preferences`), разделом «Избранное», адаптивной двухколоночной раскладкой (`go_router` + `ShellRoute`) и экспортом избранного в файл (`web` / `path_provider`).
 
 ## Предметная область
 
@@ -13,48 +13,55 @@
 - доля городского и сельского населения (в процентах) на графике;
 - список стран-соседей по региону.
 
-Список стран загружается постранично (`page` / `per_page`) с последующей догрузкой ВВП и поддержкой поиска. Детальный экран `/country/:id` загружает карточку страны и её индикаторы независимыми параллельными запросами через `Future.wait`.
+Новое в ЛР6:
+- сохранение темы и языка до первого кадра (`SharedPreferencesWithCache`);
+- оффлайн-кэширование страниц списка и просмотренных деталей (`SharedPreferencesAsync`) с плашкой «Показаны сохранённые данные»;
+- раздел «Избранное» с хранением полных моделей стран и кнопкой-звездой на детальном экране;
+- адаптивный интерфейс: при ширине окна `>= 840` список отображается слева, а деталь или избранное — справа;
+- экспорт избранного в JSON-файл (скачивание в браузере через `package:web` и сохранение на диск через `path_provider` + `dart:io` на Windows Desktop).
 
 ## Скриншоты
 
-### Загрузка
-![Загрузка](images/loading.png)
-### Список стран
-![Список стран](images/list.png)
-### Детальный экран
-![Детальный экран](images/detail.png)
-### Ошибка загрузки
-![Ошибка загрузки](images/error.png)
+### Список без сети с плашкой и раздел «Избранное»
+![Список без сети и избранное](images/cached_and_favourite.png)
+
+### Узкое окно браузера и ключи в Local Storage
+![Узкое окно и Local Storage](images/narrow_browser_screen_and_keys.png)
+
+### Широкое окно браузера (>= 840)
+![Широкое окно браузера](images/wide_browser_screen.png)
+
+### Экспорт избранного в браузере
+![Экспорт в браузере](images/download.png)
+
+### Второй таргет (Windows Desktop) и экспорт на диск
+![Экспорт на Windows Desktop](images/download_desktop.png)
 
 ## Архитектура
 
-Проект разделён на слои:
-
 ### `common/`
 
-- `network/` — конфигурация `Dio` (`dio_client.dart`) и типизированные ошибки загрузки (`LoadException`: `NetworkLoadException`, `ServerLoadException`).
-- `navigation/app_router.dart` — маршруты `go_router` (`/` и `/country/:id`).
-- `theme/color_scheme.dart` — светлая и тёмная темы (`lightTheme`, `darkTheme`).
-- `widgets/AppScaffold.dart` — общий каркас экранов с переключением темы и языка.
+- `settings/settings_storage.dart` — обёртка над `SharedPreferencesWithCache` для чтения и записи темы и языка до `runApp`.
+- `layout/adaptive_shell.dart` — адаптивный каркас (`kWideLayoutBreakpoint = 840`), переключающий одноколоночную и двухколоночную раскладки.
+- `platform/` — `ExportResult` (`sealed class`), условный импорт `file_export.dart` (`file_export_web.dart` / `file_export_io.dart`).
+- `network/` — конфигурация `Dio` (`dio_client.dart`) и типизированные ошибки `LoadException` (`NetworkLoadException`, `ServerLoadException`).
+- `navigation/app_router.dart` — `GoRouter` с `ShellRoute` и анимацией переходов `CustomTransitionPage`.
+- `widgets/AppScaffold.dart`, `widgets/cached_data_banner.dart` — общий `AppBar` и плашка сохранённых данных.
 
 ### `feature/countrystats/data/`
 
-- `api/world_bank_api.dart` — запросы к World Bank API (`/country`, `/country/{code}`, `/country/{code}/indicator/{ind}`), проверка ответов с полем `message`.
-- `dto/` — `CountryDto`, `RegionDto`, `IndicatorRowDto`, `IndicatorRefDto`, `CountryRefDto` с кодогенерацией `@JsonSerializable()` и `checked: true` (настройка в `build.yaml`).
-- `data_sources/` — интерфейс `ICountryDataSource` и реализация `NetworkCountryDataSource` с переводом `DioException`, `CheckedFromJsonException` и `FormatException` в `LoadException`.
-- `mappers/country_mapper.dart` — преобразование DTO в доменную модель `Country`.
-- `network_country_repository.dart` — `NetworkCountryRepositoryImpl`: постраничная загрузка списка с сервера, поиск, загрузка детальной карточки и индикаторов через `Future.wait`, подбор стран-соседей.
-
-### `feature/countrystats/domain/`
-
-- `i_network_country_repository.dart` — интерфейс `INetworkCountryRepository`.
-- `country_page.dart` — модель страницы списка стран `CountryPage`.
+- `api/world_bank_api.dart` — запросы к World Bank API (`/country`, `/country/{code}`, `/country/{code}/indicator/{ind}`).
+- `dto/` — сетевые DTO (`CountryDto`, `IndicatorRowDto`) и DTO хранилища (`StoredCountryDto`) на `json_serializable`.
+- `data_sources/` — `NetworkCountryDataSource` и `LocalCountryDataSource` (`SharedPreferencesAsync`).
+- `mappers/` — преобразование моделей (`country_mapper.dart`, `stored_country_mapper.dart`).
+- `network_country_repository.dart` — работа с сетью и fallback на локальный кэш при `NetworkLoadException`.
+- `favorites_repository.dart` — хранение и экспорт избранных стран.
 
 ### `feature/countrystats/presentation/`
 
-- `bloc/` — `CountryListCubit`, `CountryDetailCubit`, `ThemeProvider`, `LocaleProvider`.
-- `model/` — состояния `CountryListState` (со статусом ВВП `GdpStatus`: `loading`, `loaded`, `failed`) и `CountryDetailState` (`Loading`, `Loaded`, `NotFound`, `Error`), а также UI-модели.
-- `view/` — экраны (`CountryListScreen`, `CountryDetailScreen`) и виджеты.
+- `bloc/` — `CountryListCubit`, `CountryDetailCubit`, `FavoritesCubit`, `ThemeProvider`, `LocaleProvider`.
+- `model/` — состояния `CountryListState` (`GdpStatus`, `isFromCache`), `CountryDetailState` (`isFromCache`), `FavoritesState`.
+- `view/` — экраны (`CountryListScreen`, `CountryDetailScreen`, `FavoritesScreen`) и виджеты.
 
 ## Команды запуска
 
@@ -67,7 +74,11 @@
    dart run build_runner build
    flutter gen-l10n
    ```
-3. Запустить приложение:
+3. Запуск в браузере (фиксированный порт обязателен для сохранения `LocalStorage`):
    ```bash
-   flutter run
+   flutter run -d chrome --web-port 8080
+   ```
+4. Запуск на втором таргете (Windows Desktop):
+   ```bash
+   flutter run -d windows
    ```

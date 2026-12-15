@@ -17,76 +17,94 @@ class NetworkCountryDataSource implements ICountryDataSource {
   Future<({List<CountryDto> items, int page, int pages})> getCountriesPage({
     int page = 1,
     int perPage = 20,
-  }) async {
-    try {
-      return await _api.getCountriesPage(page: page, perPage: perPage);
-    } on DioException {
-      throw const NetworkLoadException();
-    } on CheckedFromJsonException {
-      throw const ServerLoadException();
-    } on FormatException {
-      throw const ServerLoadException();
-    }
-  }
+  }) => _guard(() => _api.getCountriesPage(page: page, perPage: perPage));
 
   @override
-  Future<List<CountryDto>> getCountries() async {
-    try {
-      final countries = <CountryDto>[];
+  Future<List<CountryDto>> getCountries() => _guard(() async {
+    final countries = <CountryDto>[];
+    var page = 1;
+    var pages = 1;
+
+    do {
+      final result = await _api.getCountriesPage(page: page);
+      countries.addAll(result.items);
+      pages = result.pages;
+      page++;
+    } while (page <= pages && page <= _maxPages);
+
+    return countries;
+  });
+
+  @override
+  Future<Map<String, num>> getIndicatorValues(
+    String indicatorCode, {
+    List<String>? countryCodes,
+    String? date,
+  }) {
+    if (countryCodes != null && countryCodes.isEmpty) {
+      return Future.value(const {});
+    }
+
+    return _guard(() async {
+      final values = <String, num>{};
+      final joinedCodes = countryCodes?.join(';');
       var page = 1;
       var pages = 1;
 
       do {
-        final result = await _api.getCountriesPage(page: page);
-        countries.addAll(result.items);
+        final result = await _api.getIndicatorPage(
+          indicatorCode,
+          countryCodes: joinedCodes,
+          page: page,
+          date: date,
+        );
+        _collectValues(result.items, values);
         pages = result.pages;
         page++;
       } while (page <= pages && page <= _maxPages);
 
-      return countries;
-    } on DioException {
-      throw const NetworkLoadException();
-    } on CheckedFromJsonException {
-      throw const ServerLoadException();
-    } on FormatException {
-      throw const ServerLoadException();
-    }
+      return values;
+    });
   }
-
 
   @override
-  Future<CountryDto?> getCountry(String code) async {
-    try {
-      return await _api.getCountry(code);
-    } on DioException {
-      throw const NetworkLoadException();
-    } on CheckedFromJsonException {
-      throw const ServerLoadException();
-    } on FormatException {
-      throw const ServerLoadException();
-    }
-  }
+  Future<CountryDto?> getCountry(String code) =>
+      _guard(() => _api.getCountry(code));
 
   @override
   Future<num?> getCountryIndicator(
     String countryCode,
     String indicatorCode, {
     String? date,
-  }) async {
+  }) => _guard(
+    () => _api.getCountryIndicator(countryCode, indicatorCode, date: date),
+  );
+
+  Future<T> _guard<T>(Future<T> Function() action) async {
     try {
-      return await _api.getCountryIndicator(
-        countryCode,
-        indicatorCode,
-        date: date,
-      );
-    } on DioException {
-      throw const NetworkLoadException();
+      return await action();
+    } on DioException catch (error) {
+      throw _fromDio(error);
     } on CheckedFromJsonException {
       throw const ServerLoadException();
     } on FormatException {
       throw const ServerLoadException();
     }
   }
+
+  LoadException _fromDio(DioException error) => switch (error.type) {
+    DioExceptionType.badResponse => const ServerLoadException(),
+    DioExceptionType.unknown when error.error is FormatException =>
+      const ServerLoadException(),
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.transformTimeout ||
+    DioExceptionType.connectionError ||
+    DioExceptionType.badCertificate ||
+    DioExceptionType.cancel ||
+    DioExceptionType.unknown => const NetworkLoadException(),
+  };
 
   void _collectValues(List<IndicatorRowDto> rows, Map<String, num> target) {
     for (final row in rows) {

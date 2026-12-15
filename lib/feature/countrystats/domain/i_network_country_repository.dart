@@ -10,5 +10,6 @@ abstract interface class INetworkCountryRepository {
   });
 
   Future<Country?> getCountry(String code);
+  Future<({Country country, bool isFromCache})?> getCountryDetails(String code);
   Future<List<Country>> getNeighbours(Country country);
 }

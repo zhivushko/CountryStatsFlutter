@@ -18,6 +18,7 @@ final class CountryListLoaded extends CountryListState {
   final bool hasMore;
   final bool isLoadingMore;
   final GdpStatus gdpStatus;
+  final bool isFromCache;
 
   const CountryListLoaded({
     required this.query,
@@ -26,6 +27,7 @@ final class CountryListLoaded extends CountryListState {
     required this.hasMore,
     this.isLoadingMore = false,
     this.gdpStatus = GdpStatus.loading,
+    this.isFromCache = false,
   });
 
   CountryListLoaded copyWith({
@@ -34,6 +36,7 @@ final class CountryListLoaded extends CountryListState {
     bool? hasMore,
     bool? isLoadingMore,
     GdpStatus? gdpStatus,
+    bool? isFromCache,
   }) {
     return CountryListLoaded(
       query: query,
@@ -42,6 +45,7 @@ final class CountryListLoaded extends CountryListState {
       hasMore: hasMore ?? this.hasMore,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
       gdpStatus: gdpStatus ?? this.gdpStatus,
+      isFromCache: isFromCache ?? this.isFromCache,
     );
   }
 }

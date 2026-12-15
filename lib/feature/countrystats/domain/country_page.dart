@@ -6,6 +6,7 @@ class CountryPage {
   final int total;
   final bool hasMore;
   final bool isGdpLoaded;
+  final bool isFromCache;
 
   const CountryPage({
     required this.items,
@@ -13,5 +14,6 @@ class CountryPage {
     required this.total,
     required this.hasMore,
     required this.isGdpLoaded,
+    this.isFromCache = false,
   });
 }

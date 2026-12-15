@@ -8,13 +8,17 @@ import 'package:country_stats_flutter/l10n/app_localizations.dart';
 class AppScaffold extends StatelessWidget {
   final Widget body;
   final bool showBackButton;
+  final bool showFavoritesButton;
   final String? title;
+  final List<Widget>? actions;
 
   const AppScaffold({
     super.key,
     required this.body,
     this.showBackButton = false,
+    this.showFavoritesButton = false,
     this.title,
+    this.actions,
   });
 
   @override
@@ -27,11 +31,24 @@ class AppScaffold extends StatelessWidget {
         elevation: 4,
         leading: showBackButton
             ? IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(), // Кнопка назад работает через go_router
-        )
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go('/');
+                  }
+                },
+              )
             : null,
         actions: [
+          ...?actions,
+          if (showFavoritesButton)
+            IconButton(
+              onPressed: () => context.push('/favorites'),
+              icon: const Icon(Icons.bookmarks_outlined),
+              tooltip: l10n.favorites,
+            ),
           IconButton(
             onPressed: () => context.read<ThemeProvider>().toggleTheme(),
             icon: const Icon(Icons.tonality),

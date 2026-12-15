@@ -6,6 +6,11 @@ abstract interface class ICountryDataSource {
     int perPage = 20,
   });
   Future<List<CountryDto>> getCountries();
+  Future<Map<String, num>> getIndicatorValues(
+    String indicatorCode, {
+    List<String>? countryCodes,
+    String? date,
+  });
 
   Future<CountryDto?> getCountry(String code);
   Future<num?> getCountryIndicator(

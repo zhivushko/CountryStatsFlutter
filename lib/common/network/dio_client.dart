@@ -4,8 +4,8 @@ Dio createDio() {
   final dio = Dio(
     BaseOptions(
       baseUrl: 'https://api.worldbank.org/v2',
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      connectTimeout: const Duration(seconds: 20),
+      receiveTimeout: const Duration(seconds: 20),
 
       queryParameters: {'format': 'json'},
     ),
